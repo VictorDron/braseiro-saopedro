@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Braseiro São Pedro — Churrasco de Verdade em Petrópolis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #2c3e2d;
+      --green:       #3d5a38;
+      --green-light: #5a7a54;
+      --gold:        #c8a96e;
+      --gold-light:  #e8c98a;
+      --cream:       #f5f0e8;
+      --warm-white:  #fdf9f3;
+      --brown:       #6b4c2a;
+      --text:        #2a2a2a;
+      --gray:        #6b7280;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--warm-white); overflow-x: hidden; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.2rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(44,62,45,0.97);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 2rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .logo-nav {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none; color: #fff;
+    }
+    .logo-circle {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--green);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.65rem; font-weight: 700; color: var(--gold);
+      text-align: center; line-height: 1.2; padding: 4px;
+    }
+    .logo-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .logo-sub  { font-size: 0.7rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; display: block; }
+
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: rgba(255,255,255,0.85); font-weight: 500; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--green-dark) !important;
+      padding: 0.5rem 1.4rem; border-radius: 50px; font-weight: 700 !important;
+      transition: all 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-2px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 26px; height: 3px; background: white; border-radius: 3px; transition: all 0.3s; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1a2b1b 0%, #2c3e2d 40%, #3d5a38 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-texture {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 80%, rgba(200,169,110,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(200,169,110,0.06) 0%, transparent 40%);
+    }
+    .fire-glow {
+      position: absolute; bottom: -100px; right: 10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,100,30,0.15) 0%, transparent 70%);
+      animation: flicker 3s ease-in-out infinite;
+    }
+    @keyframes flicker {
+      0%,100% { transform: scale(1) translateY(0); opacity: 0.6; }
+      33% { transform: scale(1.1) translateY(-10px); opacity: 1; }
+      66% { transform: scale(0.95) translateY(5px); opacity: 0.8; }
+    }
+    .hero-content {
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem;
+      align-items: center; position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      color: var(--gold); font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; flex: 1; width: 30px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    h1.hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      color: #fff; line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    h1.hero-title em { color: var(--gold); font-style: italic; }
+    .hero-desc {
+      color: rgba(255,255,255,0.72); font-size: 1.05rem;
+      line-height: 1.8; margin-bottom: 2.5rem; max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold); color: var(--green-dark);
+      border: none; padding: 0.95rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem;
+      transition: all 0.3s; box-shadow: 0 4px 20px rgba(200,169,110,0.4);
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(200,169,110,0.5); }
+    .btn-ghost {
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+      padding: 0.95rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem;
+      transition: all 0.3s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-info-bar {
+      display: flex; gap: 2rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .info-item { display: flex; align-items: center; gap: 0.6rem; color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+    .info-item i { color: var(--gold); }
+
+    /* Card hero */
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 24px; padding: 2.2rem;
+    }
+    .card-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(200,169,110,0.15); color: var(--gold);
+      padding: 0.3rem 0.9rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; margin-bottom: 1.5rem; }
+    .menu-items { display: flex; flex-direction: column; gap: 1rem; }
+    .menu-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,0.06); border-radius: 14px;
+      padding: 0.9rem 1rem; transition: all 0.3s;
+    }
+    .menu-item:hover { background: rgba(200,169,110,0.12); transform: translateX(4px); }
+    .menu-emoji { font-size: 1.6rem; min-width: 36px; text-align: center; }
+    .menu-info { flex: 1; }
+    .menu-name { color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .menu-cat { color: rgba(255,255,255,0.5); font-size: 0.78rem; }
+    .menu-price { color: var(--gold); font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5.5rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--green); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .section-label::before { content: ''; width: 20px; height: 2px; background: var(--gold); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      color: var(--green-dark); line-height: 1.25; margin-bottom: 1rem;
+    }
+    .section-title em { color: var(--green); font-style: italic; }
+    .section-desc { color: var(--gray); font-size: 1rem; line-height: 1.8; max-width: 560px; }
+
+    /* ===== SOBRE ===== */
+    #sobre { background: var(--cream); }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .sobre-visual { position: relative; }
+    .sobre-img {
+      width: 100%; aspect-ratio: 4/5; border-radius: 24px;
+      background: linear-gradient(160deg, var(--green-dark), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem; overflow: hidden; position: relative;
+    }
+    .sobre-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(44,62,45,0.6) 100%);
+    }
+    .sobre-float {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--warm-white); border-radius: 18px;
+      padding: 1.2rem 1.8rem; box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+    .sobre-float .num { font-size: 2.2rem; font-weight: 800; color: var(--green); display: block; line-height: 1; }
+    .sobre-float .lbl { font-size: 0.75rem; color: var(--gray); margin-top: 0.2rem; }
+    .sobre-float2 {
+      position: absolute; top: 2rem; left: -1.5rem;
+      background: var(--green-dark); border-radius: 14px;
+      padding: 0.9rem 1.2rem; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+    .sobre-float2 span { color: var(--gold); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; }
+
+    .pilares { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2.5rem; }
+    .pilar { display: flex; gap: 1rem; align-items: flex-start; }
+    .pilar-icon {
+      width: 46px; height: 46px; min-width: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.1rem;
+    }
+    .pilar-text h4 { font-weight: 700; margin-bottom: 0.2rem; color: var(--green-dark); }
+    .pilar-text p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+    /* ===== CARDÁPIO ===== */
+    #cardapio { background: var(--warm-white); }
+    .cardapio-header { text-align: center; margin-bottom: 3.5rem; }
+    .cardapio-header .section-desc { margin: 0 auto; }
+
+    .tabs {
+      display: flex; justify-content: center; gap: 0.6rem;
+      flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .tab {
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      border: 2px solid #e0d8cc; background: transparent;
+      color: var(--gray); font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; transition: all 0.3s; font-family: inherit;
+    }
+    .tab.active, .tab:hover { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .cardapio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+    .prato-card {
+      background: white; border-radius: 18px;
+      border: 1px solid #ede8df; padding: 1.5rem;
+      transition: all 0.3s; cursor: default;
+      display: none;
+    }
+    .prato-card.visible { display: block; }
+    .prato-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: var(--gold); }
+    .prato-emoji { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+    .prato-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; color: var(--green-dark); }
+    .prato-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.6; margin-bottom: 1rem; }
+    .prato-footer { display: flex; align-items: center; justify-content: space-between; }
+    .prato-tag {
+      background: rgba(44,62,45,0.08); color: var(--green);
+      padding: 0.2rem 0.7rem; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .prato-price { color: var(--gold); font-weight: 700; font-size: 1rem; }
+
+    /* ===== AMBIENTE ===== */
+    #ambiente {
+      background: linear-gradient(160deg, var(--green-dark) 0%, var(--green) 100%);
+      position: relative; overflow: hidden;
+    }
+    #ambiente::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(200,169,110,0.1) 0%, transparent 60%);
+    }
+    .ambiente-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; position: relative; z-index: 1; }
+    .ambiente-title { color: white; }
+    .ambiente-desc { color: rgba(255,255,255,0.72); }
+    .ambiente-label .section-label { color: var(--gold); }
+    .ambiente-label .section-label::before { background: rgba(200,169,110,0.5); }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+    .stat-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 16px; padding: 1.5rem; text-align: center;
+    }
+    .stat-card .num { font-size: 2.2rem; font-weight: 800; color: var(--gold); display: block; }
+    .stat-card .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+    .ambiente-fotos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1rem; }
+    .foto-box {
+      border-radius: 16px; overflow: hidden;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(200,169,110,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; aspect-ratio: 1;
+    }
+    .foto-box.tall { grid-row: span 2; aspect-ratio: auto; }
+
+    /* ===== DEPOIMENTOS ===== */
+    #depoimentos { background: var(--cream); }
+    .dep-header { text-align: center; margin-bottom: 3.5rem; }
+    .dep-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; }
+    .dep-card {
+      background: white; border-radius: 20px;
+      border: 1px solid #ede8df; padding: 1.8rem;
+      transition: all 0.3s;
+    }
+    .dep-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); }
+    .dep-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 1rem; }
+    .dep-text { color: var(--gray); font-size: 0.92rem; line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+    .dep-author { display: flex; align-items: center; gap: 0.8rem; }
+    .dep-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-weight: 700; font-size: 0.95rem;
+    }
+    .dep-name { font-weight: 600; font-size: 0.9rem; color: var(--green-dark); }
+    .dep-role { font-size: 0.78rem; color: var(--gray); }
+
+    /* ===== RESERVA ===== */
+    #reserva {
+      background: linear-gradient(160deg, #1a2b1b 0%, var(--green-dark) 100%);
+      position: relative; overflow: hidden;
+    }
+    #reserva::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(200,169,110,0.08) 0%, transparent 50%);
+    }
+    .reserva-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; position: relative; z-index: 1; }
+    .reserva-info .section-title { color: white; }
+    .reserva-info .section-desc { color: rgba(255,255,255,0.65); }
+    .contatos-lista { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2.5rem; }
+    .contato-linha { display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+    .contato-linha i {
+      width: 42px; height: 42px; min-width: 42px;
+      background: rgba(255,255,255,0.08); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1rem;
+    }
+    .reserva-form {
+      background: rgba(255,255,255,0.05); backdrop-filter: blur(20px);
+      border: 1px solid rgba(200,169,110,0.2); border-radius: 24px; padding: 2.5rem;
+    }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: white; margin-bottom: 1.8rem; }
+    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .fg label { font-size: 0.83rem; font-weight: 500; color: rgba(255,255,255,0.75); }
+    .fg input, .fg select, .fg textarea {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 0.85rem 1rem; color: white;
+      font-family: inherit; font-size: 0.9rem; outline: none; transition: border 0.2s;
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+    .fg select option { background: #2c3e2d; }
+    .fg textarea { resize: vertical; min-height: 90px; }
+    .btn-reservar {
+      width: 100%; padding: 1rem; background: var(--gold);
+      color: var(--green-dark); border: none; border-radius: 50px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: all 0.3s; display: flex; align-items: center;
+      justify-content: center; gap: 0.5rem; margin-top: 0.5rem; font-family: inherit;
+    }
+    .btn-reservar:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,169,110,0.4); }
+    .form-ok { display: none; text-align: center; padding: 2rem; color: white; }
+    .form-ok i { font-size: 3rem; color: var(--gold); display: block; margin-bottom: 1rem; }
+    .form-ok h3 { margin-bottom: 0.5rem; font-family: 'Playfair Display', serif; }
+    .form-ok p { color: rgba(255,255,255,0.65); }
+
+    /* ===== LOCALIZAÇÃO ===== */
+    #localizacao { background: var(--warm-white); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .map-box {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      border: 1px solid #ede8df;
+    }
+    .map-box iframe { display: block; width: 100%; height: 380px; border: none; }
+    .loc-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+    .loc-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .loc-icon {
+      width: 46px; height: 46px; min-width: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.1rem;
+    }
+    .loc-text h4 { font-weight: 700; color: var(--green-dark); margin-bottom: 0.2rem; }
+    .loc-text p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ===== FOOTER ===== */
+    footer { background: #111a12; color: rgba(255,255,255,0.55); padding: 3rem 2rem 1.5rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+    .footer-col h4 { color: var(--gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li { font-size: 0.88rem; }
+    .footer-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem;
+    }
+    .socials { display: flex; gap: 0.7rem; }
+    .soc {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.07); display: flex;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55); text-decoration: none; transition: all 0.3s;
+    }
+    .soc:hover { background: var(--green); color: var(--gold); }
+
+    /* ===== WPP FLOAT ===== */
+    .wpp-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25d366; display: flex; align-items: center;
+      justify-content: center; color: white; font-size: 1.7rem;
+      text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      animation: bob 3s ease-in-out infinite;
+    }
+    .wpp-btn:hover { transform: scale(1.1); }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    /* ===== REVEAL ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== MOBILE ===== */
+    @media(max-width:900px){
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: fixed;
+        inset: 0; background: var(--green-dark);
+        align-items: center; justify-content: center;
+        gap: 2rem; z-index: 999;
+      }
+      .nav-links.open a { font-size: 1.2rem; }
+      .hero-content { grid-template-columns: 1fr; padding-top: 5rem; }
+      .hero-card { display: none; }
+      .sobre-grid, .ambiente-grid, .reserva-grid, .loc-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .sobre-visual { display: none; }
+      .cardapio-grid { grid-template-columns: 1fr 1fr; }
+      .dep-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row2 { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:600px){
+      .cardapio-grid { grid-template-columns: 1fr; }
+      .ambiente-fotos { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo-nav">
+    <div class="logo-circle">BRAS<br/>SÃO<br/>PEDRO</div>
+    <div>
+      <span class="logo-name">Braseiro São Pedro</span>
+      <span class="logo-sub">Petrópolis • RJ</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#cardapio">Cardápio</a></li>
+    <li><a href="#depoimentos">Avaliações</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+    <li><a href="#reserva" class="nav-cta">Fazer Reserva</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="fire-glow"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">🔥 Desde 2010 em Petrópolis</div>
+      <h1 class="hero-title">
+        Churrasco de verdade,<br/>
+        <em>sabor que marca</em><br/>
+        para sempre
+      </h1>
+      <p class="hero-desc">
+        No coração de Petrópolis, o Braseiro São Pedro reúne o melhor do churrasco artesanal, rodízios premiados e um ambiente acolhedor para toda a família. Cada corte, uma história.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5524999999999?text=Olá! Gostaria de fazer uma reserva no Braseiro São Pedro." class="btn-gold" target="_blank">
+          <i class="fab fa-whatsapp"></i> Reservar pelo WhatsApp
+        </a>
+        <a href="#cardapio" class="btn-ghost"><i class="fas fa-utensils"></i> Ver Cardápio</a>
+      </div>
+      <div class="hero-info-bar">
+        <div class="info-item"><i class="fas fa-map-marker-alt"></i> Centro, Petrópolis</div>
+        <div class="info-item"><i class="fas fa-clock"></i> Seg–Dom: 12h–23h</div>
+        <div class="info-item"><i class="fas fa-star"></i> 4.9 no Google</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-tag"><i class="fas fa-fire"></i> Mais pedidos hoje</div>
+      <div class="card-title">Destaques do Braseiro</div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="menu-emoji">🥩</div>
+          <div class="menu-info">
+            <div class="menu-name">Rodízio Padrão</div>
+            <div class="menu-cat">Cortes nobres à vontade</div>
+          </div>
+          <div class="menu-price">R$ 99,90</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🐄</div>
+          <div class="menu-info">
+            <div class="menu-name">Combo Baby Beef</div>
+            <div class="menu-cat">Inteiro com acompanhamentos</div>
+          </div>
+          <div class="menu-price">R$ 189,90</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍺</div>
+          <div class="menu-info">
+            <div class="menu-name">Chopp Caldereta Amstel</div>
+            <div class="menu-cat">Gelado, sempre</div>
+          </div>
+          <div class="menu-price">R$ 10,90</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🥔</div>
+          <div class="menu-info">
+            <div class="menu-name">Batata Portuguesa</div>
+            <div class="menu-cat">Acompanhamento premiado</div>
+          </div>
+          <div class="menu-price">R$ 34,90</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-visual">
+        <div class="sobre-img">🔥</div>
+        <div class="sobre-float">
+          <span class="num">4.9</span>
+          <span class="lbl">⭐ Nota no Google</span>
+        </div>
+        <div class="sobre-float2">
+          <span><i class="fas fa-fire"></i> +900 refeições/mês</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-label">Nossa História</span>
+        <h2 class="section-title">Tradição e paixão em<br/><em>cada brasa acesa</em></h2>
+        <p class="section-desc">O Braseiro São Pedro nasceu do amor pela carne bem-feita e pelo calor de uma boa mesa. Localizado no Centro de Petrópolis, nos tornamos referência em churrasco artesanal na região serrana do Rio de Janeiro.</p>
+        <div class="pilares">
+          <div class="pilar">
+            <div class="pilar-icon"><i class="fas fa-fire"></i></div>
+            <div class="pilar-text">
+              <h4>Brasa no Ponto Certo</h4>
+              <p>Nossos churrasqueiros dominam cada corte. Da picanha ao baby beef, tudo preparado na hora com a temperatura ideal.</p>
+            </div>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon"><i class="fas fa-leaf"></i></div>
+            <div class="pilar-text">
+              <h4>Ingredientes Selecionados</h4>
+              <p>Carnes de fornecedores locais, hortifrúti fresco e temperos artesanais. Qualidade do campo direto à sua mesa.</p>
+            </div>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon"><i class="fas fa-users"></i></div>
+            <div class="pilar-text">
+              <h4>Ambiente para Toda a Família</h4>
+              <p>Espaço amplo, climatizado e acolhedor. Perfeito para almoços em família, comemorações e confraternizações.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDÁPIO -->
+<section id="cardapio">
+  <div class="container">
+    <div class="cardapio-header reveal">
+      <span class="section-label">Cardápio</span>
+      <h2 class="section-title">Sabores que conquistam</h2>
+      <p class="section-desc">Explore nossa seleção de cortes nobres, acompanhamentos artesanais, bebidas geladas e muito mais.</p>
+    </div>
+    <div class="tabs" id="tabsContainer">
+      <button class="tab active" data-cat="todos">Todos</button>
+      <button class="tab" data-cat="rodizio">Rodízios</button>
+      <button class="tab" data-cat="combos">Combos</button>
+      <button class="tab" data-cat="acompanhamentos">Acompanhamentos</button>
+      <button class="tab" data-cat="cervejas">Cervejas & Bebidas</button>
+      <button class="tab" data-cat="entradas">Entradas</button>
+    </div>
+    <div class="cardapio-grid" id="cardapioGrid">
+      <div class="prato-card visible" data-cat="rodizio">
+        <span class="prato-emoji">🥩</span>
+        <div class="prato-name">Rodízio Padrão (11+)</div>
+        <div class="prato-desc">Rodízio completo para maiores de 11 anos. Cortes nobres, fraldinha, picanha, linguiça artesanal e muito mais.</div>
+        <div class="prato-footer"><span class="prato-tag">Rodízio</span><span class="prato-price">R$ 99,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="combos">
+        <span class="prato-emoji">🐄</span>
+        <div class="prato-name">Combo Baby Beef Inteiro</div>
+        <div class="prato-desc">Baby beef inteiro grelhado na brasa, acompanhado de farofa, vinagrete e arroz. Para dividir ou não!</div>
+        <div class="prato-footer"><span class="prato-tag">Combo</span><span class="prato-price">R$ 189,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="combos">
+        <span class="prato-emoji">🥩</span>
+        <div class="prato-name">Combo Baby Beef Meia</div>
+        <div class="prato-desc">Meia porção do nosso famoso baby beef com acompanhamentos à escolha. Ideal para uma pessoa.</div>
+        <div class="prato-footer"><span class="prato-tag">Combo</span><span class="prato-price">R$ 130,30</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="acompanhamentos">
+        <span class="prato-emoji">🥔</span>
+        <div class="prato-name">Batata Portuguesa</div>
+        <div class="prato-desc">Batata portuguesa gratinada com bacon, cebola e temperos da casa. Um dos mais pedidos do cardápio.</div>
+        <div class="prato-footer"><span class="prato-tag">Acompanhamento</span><span class="prato-price">R$ 34,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="acompanhamentos">
+        <span class="prato-emoji">🍟</span>
+        <div class="prato-name">Batata Palito</div>
+        <div class="prato-desc">Batata frita crocante, temperada com sal e ervas. Crocante por fora, macia por dentro.</div>
+        <div class="prato-footer"><span class="prato-tag">Acompanhamento</span><span class="prato-price">R$ 34,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="acompanhamentos">
+        <span class="prato-emoji">🍚</span>
+        <div class="prato-name">Farofa de Ovos</div>
+        <div class="prato-desc">Farofa caseira de ovos, receita da casa desde sempre. Perfeita para acompanhar qualquer corte.</div>
+        <div class="prato-footer"><span class="prato-tag">Acompanhamento</span><span class="prato-price">R$ 24,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="cervejas">
+        <span class="prato-emoji">🍺</span>
+        <div class="prato-name">Chopp Caldereta Amstel</div>
+        <div class="prato-desc">Chopp Amstel gelado servido na caldereta. O mais pedido do restaurante. Refrescante e encorpado.</div>
+        <div class="prato-footer"><span class="prato-tag">Cerveja</span><span class="prato-price">R$ 10,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="cervejas">
+        <span class="prato-emoji">🍺</span>
+        <div class="prato-name">Chopp Heineken</div>
+        <div class="prato-desc">Chopp Heineken premium, servido na temperatura ideal. Amargor elegante que complementa a carne.</div>
+        <div class="prato-footer"><span class="prato-tag">Cerveja</span><span class="prato-price">R$ 16,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="cervejas">
+        <span class="prato-emoji">🥤</span>
+        <div class="prato-name">Suco Natural</div>
+        <div class="prato-desc">Sucos naturais de frutas frescas. Laranja, abacaxi, maracujá, limão e muito mais. Feitos na hora.</div>
+        <div class="prato-footer"><span class="prato-tag">Bebida</span><span class="prato-price">R$ 15,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="entradas">
+        <span class="prato-emoji">🌭</span>
+        <div class="prato-name">Linguiça Artesanal</div>
+        <div class="prato-desc">Linguiça artesanal grelhada na brasa, temperada com alho, pimenta e ervas da horta. Entrada perfeita.</div>
+        <div class="prato-footer"><span class="prato-tag">Entrada</span><span class="prato-price">R$ 11,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="acompanhamentos">
+        <span class="prato-emoji">🥦</span>
+        <div class="prato-name">Legumes na Brasa</div>
+        <div class="prato-desc">Mix de legumes grelhados na brasa com azeite e temperos naturais. Leve, saboroso e nutritivo.</div>
+        <div class="prato-footer"><span class="prato-tag">Acompanhamento</span><span class="prato-price">R$ 29,90</span></div>
+      </div>
+      <div class="prato-card visible" data-cat="acompanhamentos">
+        <span class="prato-emoji">🍌</span>
+        <div class="prato-name">Farofa de Banana</div>
+        <div class="prato-desc">Farofa de banana caramelizada, uma combinação clássica da culinária brasileira com toque especial da casa.</div>
+        <div class="prato-footer"><span class="prato-tag">Acompanhamento</span><span class="prato-price">R$ 24,90</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIENTE -->
+<section id="ambiente">
+  <div class="container">
+    <div class="ambiente-grid">
+      <div>
+        <div class="ambiente-label">
+          <span class="section-label">Nosso Espaço</span>
+        </div>
+        <h2 class="section-title ambiente-title">Um ambiente feito para <em style="color:var(--gold)">boas memórias</em></h2>
+        <p class="section-desc ambiente-desc" style="margin-top:0.5rem">Salão amplo e climatizado, espaço kids, estacionamento e toda a estrutura para tornar seu momento especial ainda mais memorável.</p>
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <span class="num" data-count="900">0</span>
+            <span class="lbl">Refeições/mês</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="num" data-count="218">0</span>
+            <span class="lbl">Ticket médio (R$)</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="num" data-count="15">0</span>
+            <span class="lbl">Anos de tradição</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="num" data-count="4">0</span>
+            <span class="lbl">Estrelas (nota 4.9)</span>
+          </div>
+        </div>
+      </div>
+      <div class="ambiente-fotos reveal">
+        <div class="foto-box tall">🍖</div>
+        <div class="foto-box">🔥</div>
+        <div class="foto-box">🥂</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="dep-header reveal">
+      <span class="section-label">Avaliações</span>
+      <h2 class="section-title">O que dizem nossos clientes</h2>
+      <p class="section-desc" style="margin:0 auto">Mais de 900 clientes por mês. Veja por que o Braseiro São Pedro é referência em Petrópolis.</p>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Melhor rodízio da região serrana! A picanha estava no ponto perfeito e o atendimento é impecável. Já viemos mais de 10 vezes e nunca decepcionou!"</p>
+        <div class="dep-author">
+          <div class="dep-avatar">MS</div>
+          <div><div class="dep-name">Marcos Silva</div><div class="dep-role">Rodízio Padrão</div></div>
+        </div>
+      </div>
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Fomos comemorar aniversário e foi perfeito. O Baby Beef é sensacional! Ambiente acolhedor, equipe super atenciosa. Com certeza voltaremos em breve."</p>
+        <div class="dep-author">
+          <div class="dep-avatar">AF</div>
+          <div><div class="dep-name">Ana Figueiredo</div><div class="dep-role">Combo Baby Beef</div></div>
+        </div>
+      </div>
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"A batata portuguesa deles é a melhor que já comi na vida. O chopp gelado então... perfeito para um almoço de domingo com a família toda!"</p>
+        <div class="dep-author">
+          <div class="dep-avatar">RC</div>
+          <div><div class="dep-name">Roberto Carvalho</div><div class="dep-role">Almoço de domingo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section id="reserva">
+  <div class="container">
+    <div class="reserva-grid">
+      <div class="reserva-info reveal">
+        <span class="section-label" style="color:var(--gold)">Reservas</span>
+        <h2 class="section-title" style="color:white">Reserve sua<br/><em style="color:var(--gold)">mesa agora</em></h2>
+        <p class="section-desc" style="color:rgba(255,255,255,0.65)">Garanta seu lugar e venha viver a experiência Braseiro São Pedro. Respondemos em minutos pelo WhatsApp.</p>
+        <div class="contatos-lista">
+          <div class="contato-linha"><i class="fas fa-map-marker-alt"></i> R. Dr. Nelson de Sá Earp, 307 — Centro, Petrópolis/RJ</div>
+          <div class="contato-linha"><i class="fab fa-whatsapp"></i> (24) 9 9999-9999</div>
+          <div class="contato-linha"><i class="fab fa-instagram"></i> @braseirosaopedro</div>
+          <div class="contato-linha"><i class="fas fa-clock"></i> Seg–Dom: 12h às 23h (cozinha até 22h)</div>
+        </div>
+      </div>
+      <div class="reserva-form reveal" id="formWrapper">
+        <div class="form-title">Faça sua reserva</div>
+        <form id="reservaForm">
+          <div class="form-row2">
+            <div class="fg"><label>Nome</label><input type="text" placeholder="Seu nome" required/></div>
+            <div class="fg"><label>WhatsApp</label><input type="tel" placeholder="(00) 00000-0000" id="telInput" required/></div>
+          </div>
+          <div class="form-row2">
+            <div class="fg"><label>Data</label><input type="date" required/></div>
+            <div class="fg"><label>Horário</label>
+              <select required>
+                <option value="" disabled selected>Selecione</option>
+                <option>12:00</option><option>12:30</option><option>13:00</option>
+                <option>13:30</option><option>18:00</option><option>18:30</option>
+                <option>19:00</option><option>19:30</option><option>20:00</option>
+                <option>20:30</option><option>21:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Número de pessoas</label>
+            <select required>
+              <option value="" disabled selected>Quantas pessoas?</option>
+              <option>1 pessoa</option><option>2 pessoas</option><option>3 pessoas</option>
+              <option>4 pessoas</option><option>5 pessoas</option><option>6 pessoas</option>
+              <option>7–10 pessoas</option><option>Mais de 10</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Ocasião especial?</label>
+            <textarea placeholder="Aniversário, confraternização, pedido... nos conta!"></textarea>
+          </div>
+          <button type="submit" class="btn-reservar"><i class="fas fa-fire"></i> Confirmar Reserva</button>
+        </form>
+        <div class="form-ok" id="formOk">
+          <i class="fas fa-check-circle"></i>
+          <h3>Reserva recebida!</h3>
+          <p>Em breve entraremos em contato pelo WhatsApp para confirmar sua mesa. Até lá! 🔥</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="container">
+    <div class="loc-grid">
+      <div class="map-box">
+        <iframe
+          src="https://maps.google.com/maps?q=R.+Dr.+Nelson+de+S%C3%A1+Earp,+307,+Centro,+Petr%C3%B3polis,+RJ&output=embed"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="reveal">
+        <span class="section-label">Como Chegar</span>
+        <h2 class="section-title">No coração de <em>Petrópolis</em></h2>
+        <div class="loc-info">
+          <div class="loc-item">
+            <div class="loc-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="loc-text">
+              <h4>Endereço</h4>
+              <p>R. Dr. Nelson de Sá Earp, 307 — Centro, Petrópolis/RJ</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><i class="fas fa-clock"></i></div>
+            <div class="loc-text">
+              <h4>Horário de Funcionamento</h4>
+              <p>Segunda a Domingo: 12h às 23h<br/>Cozinha fecha às 22h</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><i class="fas fa-parking"></i></div>
+            <div class="loc-text">
+              <h4>Estacionamento</h4>
+              <p>Estacionamento próprio e vagas na rua. Sem preocupação para chegar.</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><i class="fas fa-phone"></i></div>
+            <div class="loc-text">
+              <h4>Contato</h4>
+              <p>(24) 9 9999-9999 — WhatsApp disponível</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo-nav">
+          <div class="logo-circle">BRAS<br/>SÃO<br/>PEDRO</div>
+          <div>
+            <span class="logo-name" style="color:white">Braseiro São Pedro</span>
+            <span class="logo-sub">Petrópolis • RJ</span>
+          </div>
+        </a>
+        <p>Tradição em churrasco artesanal desde 2010. Venha viver a experiência de um braseiro de verdade no coração de Petrópolis.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Cardápio</h4>
+        <ul>
+          <li><a href="#cardapio">Rodízios</a></li>
+          <li><a href="#cardapio">Combos</a></li>
+          <li><a href="#cardapio">Acompanhamentos</a></li>
+          <li><a href="#cardapio">Cervejas & Bebidas</a></li>
+          <li><a href="#cardapio">Entradas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#depoimentos">Avaliações</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+          <li><a href="#reserva">Reservas</a></li>
+          <li><a href="https://instagram.com/braseirosaopedro" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Braseiro São Pedro. Todos os direitos reservados.</span>
+      <div class="socials">
+        <a href="https://instagram.com/braseirosaopedro" class="soc" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5524999999999" class="soc" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="soc"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WPP -->
+<a href="https://wa.me/5524999999999?text=Olá! Vi o site e gostaria de fazer uma reserva." class="wpp-btn" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // HAMBURGER
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // TABS CARDÁPIO
+  const tabs = document.querySelectorAll('.tab');
+  const pratos = document.querySelectorAll('.prato-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      pratos.forEach(p => {
+        const match = cat === 'todos' || p.dataset.cat === cat;
+        p.classList.toggle('visible', match);
+      });
+    });
+  });
+
+  // COUNTER
+  function animateCount(el, target) {
+    let v = 0, step = target / 80;
+    const t = setInterval(() => {
+      v += step;
+      if (v >= target) { el.textContent = target; clearInterval(t); return; }
+      el.textContent = Math.floor(v);
+    }, 20);
+  }
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCount(e.target, parseInt(e.target.dataset.count));
+        e.target.removeAttribute('data-count');
+      }
+    });
+  }, { threshold: 0.5 }).observe && document.querySelectorAll('[data-count]').forEach(el => {
+    new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { animateCount(e.target, parseInt(e.target.dataset.count)); }
+      });
+    }, {threshold:0.5}).observe(el);
+  });
+
+  // REVEAL
+  new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 100); }
+    });
+  }, {threshold:0.1}).observe && document.querySelectorAll('.reveal').forEach(el => {
+    new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, {threshold:0.1}).observe(el);
+  });
+
+  // TEL MASK
+  document.getElementById('telInput').addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g,'');
+    v = v.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');
+    e.target.value = v;
+  });
+
+  // FORM
+  document.getElementById('reservaForm').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById('formOk').style.display = 'block';
+  });
+</script>
+</body>
+</html>
